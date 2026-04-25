@@ -140,3 +140,27 @@ INSERT INTO `librarian` (`id`, `username`, `password`) VALUES
 (1, 'genesis', '93c768d0152f72bc8d5e782c0b585acc35fb0442');
 
 -- --------------------------------------------------------
+-- Missing tables
+CREATE TABLE IF NOT EXISTS `member` (
+  `username` varchar(30) NOT NULL PRIMARY KEY,
+  `password` varchar(40) NOT NULL,
+  `name` varchar(60) NOT NULL,
+  `email` varchar(60) NOT NULL,
+  `balance` decimal(10,2) NOT NULL DEFAULT 0.00
+);
+
+CREATE TABLE IF NOT EXISTS `pending_registrations` (
+  `username` varchar(30) NOT NULL PRIMARY KEY,
+  `password` varchar(40) NOT NULL,
+  `name` varchar(60) NOT NULL,
+  `email` varchar(60) NOT NULL,
+  `balance` decimal(10,2) NOT NULL DEFAULT 0.00
+);
+
+CREATE TABLE IF NOT EXISTS `pending_book_requests` (
+  `request_id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  `member` varchar(30) NOT NULL,
+  `book_isbn` varchar(20) NOT NULL,
+  FOREIGN KEY (`member`) REFERENCES `member`(`username`),
+  FOREIGN KEY (`book_isbn`) REFERENCES `book`(`isbn`)
+);

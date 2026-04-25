@@ -1,7 +1,7 @@
 <?php
 	require "db_connect.php";
 	require "header.php";
-	session_start();
+	// session_start();
 	
 	if(empty($_SESSION['type']));
 	else if(strcmp($_SESSION['type'], "librarian") == 0)
